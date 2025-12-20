@@ -4,7 +4,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": "src/index.ts",
+	"main": "src/docs-vectorize.app.ts",
 	"compatibility_date": "2025-03-10",
 	"compatibility_flags": ["nodejs_compat"],
 	"name": "mcp-cloudflare-docs-vectorize-dev",
@@ -31,7 +31,7 @@
 	"vectorize": [
 		{
 			"binding": "VECTORIZE",
-			"index_name": "docs-bge-base"
+			"index_name": "docs-embeddinggemma-v1"
 		}
 	],
 	"vars": {
@@ -64,7 +64,8 @@
 				]
 			},
 			"vars": {
-				"ENVIRONMENT": "staging"
+				"ENVIRONMENT": "staging",
+				"SENTRY_DSN": "https://d3ffa014f0daa57b27a174476bc2573f@sentry10.cfdata.org/2090"
 			},
 			"ai": {
 				"binding": "AI"
@@ -72,7 +73,7 @@
 			"vectorize": [
 				{
 					"binding": "VECTORIZE",
-					"index_name": "docs-bge-base"
+					"index_name": "docs-embeddinggemma-v1"
 				}
 			],
 			"analytics_engine_datasets": [
@@ -95,7 +96,8 @@
 				]
 			},
 			"vars": {
-				"ENVIRONMENT": "production"
+				"ENVIRONMENT": "production",
+				"SENTRY_DSN": "https://d3ffa014f0daa57b27a174476bc2573f@sentry10.cfdata.org/2090"
 			},
 			"ai": {
 				"binding": "AI"
@@ -103,7 +105,7 @@
 			"vectorize": [
 				{
 					"binding": "VECTORIZE",
-					"index_name": "docs-bge-base"
+					"index_name": "docs-embeddinggemma-v1"
 				}
 			],
 			"analytics_engine_datasets": [
