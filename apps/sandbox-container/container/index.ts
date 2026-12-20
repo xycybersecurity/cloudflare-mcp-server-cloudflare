@@ -137,7 +137,8 @@ app.delete('/files/contents/*', async (c) => {
  */
 app.post('/exec', zValidator('json', ExecParams), (c) => {
 	const execParams = c.req.valid('json')
-	const proc = exec(execParams.args)
+	const [command, ...args] = execParams.args
+	const proc = spawn(command, args, { shell: false })
 	return streamText(c, async (stream) => {
 		return new Promise((resolve, reject) => {
 			if (proc.stdout) {
